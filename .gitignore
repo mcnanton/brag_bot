@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Secrets — should NEVER be committed
+*.json
+.env
+.env.*
+
+# Telegram offset (managed by GitHub Actions cache, not git)
+.telegram_offset
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

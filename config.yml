@@ -1,0 +1,23 @@
+# ─────────────────────────────────────────────
+# Configuración de brag-bot
+# Todas las credenciales van en GitHub Actions Secrets.
+# ─────────────────────────────────────────────
+
+# Para cambiar el horario del bot, editá directamente los workflows:
+#   .github/workflows/daily.yml  — procesamiento diario
+#   .github/workflows/weekly.yml — recordatorio semanal
+
+almacenamiento:
+  backend: "google_docs"
+
+prompts:
+  # Cuántos prompts aleatorios enviar en el recordatorio semanal
+  cantidad_semanal: 3
+
+  # Categorías habilitadas (comentar las que no querés recibir)
+  categorias:
+    - proyectos
+    - colaboracion
+    - aprendizajes
+    - trabajo_difuso
+    - fuera_del_trabajo

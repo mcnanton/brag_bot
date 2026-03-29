@@ -1,0 +1,33 @@
+name: Semanal — enviar prompts
+
+on:
+  schedule:
+    # Viernes a las 20:00 UTC
+    # Ajustá el horario según tu zona horaria
+    - cron: "0 20 * * 5"
+  workflow_dispatch: # Permite ejecución manual para pruebas
+
+jobs:
+  recordatorio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Enviar prompts semanales
+        env:
+          BOT_MODE: semanal
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python bot.py
